@@ -262,4 +262,4 @@ but shouldn't be practiced do to maintain uniformity.
 <br>
 <br>
 
-![Ethernet Pinout Diagram](images/ethernet_pinout.webp)
+![Ethernet Pinout Diagram](Images/ethernet_pinout.webp)
