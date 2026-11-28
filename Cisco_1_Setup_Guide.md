@@ -1,4 +1,6 @@
-Cisco I - Setup Documentation
+# Cisco I - Setup Documentation
+
+## Switch Configuration
 
 ## 1. Accessing Cisco IOS
 
@@ -263,3 +265,133 @@ but shouldn't be practiced do to maintain uniformity.
 <br>
 
 ![Ethernet Pinout Diagram](Images/ethernet_pinout.webp)
+
+<br>
+<br>
+
+## Router Configuration
+
+### Initial Configuration Settings
+
+### 1. Configure the device name
+
+`Router(config)# hostname *hostname*`
+
+### 2. Secure privileged EXEC mode.
+
+`Router(config)# enable secret *password*`
+
+### 3. Secure user EXEC mode.
+
+`Router(config)# line consol 0`
+
+`Router(config-line)# password *password*`
+
+`Router(config-line)# login`
+
+### 4. Secure remote Telnet/SSH Telnet / SSH access.
+
+`Router(config-line)# line vty 0 4`
+
+`Router(config-line)# password *password*`
+
+`Router (config-line)# login`
+
+`Router(config-line)# transport input ssh telnet`
+
+### 5. Secure all passwords in the config file. 
+
+`Router(config-line)# exit`
+
+`Router(config)# service password-encryption`
+
+### 6. Provide legal notification. 
+
+`Router(config)# banner motd *delimiter message delimeter*`
+
+### 7. Save the Configuration.
+
+`Router(config)# end`
+
+`Router# copy running-config startup-config`
+
+## Full Initial Configuration Runthrough
+
+Router> enable
+
+Router# configure terminal
+
+Router(config)# hostname *R1*
+
+R1(config)# enable secret *class*
+
+R1(config)# line console 0
+
+R1(config-line)# password *cisco*
+
+R1(config-line)# login
+
+R1(config-line)# exit
+
+R1(config)# line vty 0 4
+
+R1(config-line)# password *cisco*
+
+R1(config-line)# login
+
+R1(config)# transport input ssh telnet
+
+R1(config)# exit
+
+R1(config)# service password-encryption
+
+R1(config)# banner motd *"Unauthorized Access is Prohibited"*
+
+R1(config)# exit
+
+R1# copy running-config startup-config
+
+## Configuring Router Interfaces
+
+Similar to configuring the SVI on switch. Below are commands for configuring the GigabitEthernet 0/0/0 (G0/0/0) interface.
+
+R1> enable
+
+R1# configure terminal
+
+R1(config)# interface gigabitEthernet 0/0/0
+
+R1(config-if)# description *Link to LAN*
+
+R1(config-if)# ip address *192.168.10.1 255.255.255.0*
+
+R1(config-if)# ipv6 address *2001:db8:acad:10::1/64*
+
+R1(config-if)# no shutdown
+
+R1(config-if)# exit
+
+### Verify Interface Configuration
+
+Display all interfaces, their IP addresses, and their current status. Status UP/Protocol UP = configured and running
+
+`show ip interface brief`
+
+`show ipv6 interface brief`
+
+Display the contents of the IP routing tables stored in RAM.
+
+`show ip route`
+
+`show ipv6 route`
+
+Display statistics for all interfaces on the device (Only displays IPv4 addressing information).
+
+`show interfaces`
+
+Display the IPv4/IPv6 statistics for all interfaces on a router.
+
+`show ip interface`
+
+`show ipv6 interface`
+
