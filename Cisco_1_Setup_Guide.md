@@ -395,3 +395,6 @@ Display the IPv4/IPv6 statistics for all interfaces on a router.
 
 `show ipv6 interface`
 
+Display ARP Table
+
+`show ip arp`
