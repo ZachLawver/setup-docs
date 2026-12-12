@@ -371,13 +371,13 @@ R1(config-if)# exit
 
 ## Configuring IPv6 Addresses
 
-# GUA (Global Unicast Address)
+### GUA (Global Unicast Address)
 
 2001:db8:acad::/64 is dedicated for educational purposes
 
 Needed for remote access to router, but router can still route without a GUA. 
 
-# LLA (Link Local Address) 
+### LLA (Link Local Address) 
 
 Have the prefix fe80::/10 (fe80:: to febf::)
 
@@ -388,13 +388,6 @@ R1(config-if)# ipv6 address fe80::*1:1* link-local
 R1(config-if)# ipv6 address *2001:db8:acad:10::1/64*
 R1(config-if)# no shutdown
 R1(config-if)# exit
-
-# Verify IPv6 Communication
-
-`show ipv6 interface brief`
-`show ipv6 route`
-`ping` (applies to both ipv4 and ipv6)
-
 
 ### Verify Interface Configuration
 
@@ -423,3 +416,95 @@ Display the IPv4/IPv6 statistics for all interfaces on a router.
 Display ARP Table
 
 `show ip arp`
+
+## Troubleshooting Commands
+
+### IOS Commands
+
+Extended ping
+
+`ping` (Note: No ip address to access additional options)
+
+Extended traceroute
+
+`traceroute` (Note: No ip address to access additional options)
+
+Verify the list of known hosts on the local Ethernet LANs
+
+`show arp`
+
+Verify which protocols are operational
+
+`show protocols`
+
+Verify the memory, interfaces, and licenses of the device
+
+`show version`
+
+Discover directly-connected Cisco devices
+
+`show cdp neighbors`
+
+Show real-time live diagnostics (Note: bold portion just one of many debug options)
+
+`debug **ip icmp**` (Note: ensure debug is defined and always shut off debugging when complete.)
+
+Turn off debug
+
+`no debug **ip icmp**`
+
+Alternatively
+
+`undebug **ip icmp**` 
+
+If using more than one debug or which tool you're using
+
+`undebug all`
+
+Use for seeing debug options
+
+`debug ?`
+
+To display debug output
+
+`terminal monitor`
+
+### Powershell Commands
+
+Trace Route
+
+`tracert *ip address*`
+
+To access additional options for configuring the tracert command
+
+`tracert /?`
+
+To access IP configuration data
+
+`ipconfig`
+
+`ipconfig /all`
+
+If there are issues with the DHCP assignment, the connection can be renewed
+
+`ipconfig /release`
+
+Then
+
+`ipconfig /renew`
+
+Display all cached DNS entries
+
+`ipconfig /displaydns`
+
+Display ARP cache
+
+`arp -a`
+
+Clear ARP cache
+
+`netsh interface ip delete arpcache`
+
+DNS troubleshooting
+
+`nslookup`
