@@ -427,7 +427,7 @@ Extended ping
 
 Extended traceroute
 
-`traceroute` (Note: No ip address to access additional options)
+`traceroute`  (Note: No ip address to access additional options)
 
 Verify the list of known hosts on the local Ethernet LANs
 
@@ -445,17 +445,17 @@ Discover directly-connected Cisco devices
 
 `show cdp neighbors`
 
-Show real-time live diagnostics (Note: bold portion just one of many debug options)
+Show real-time live diagnostics (Note: ip icmp is just one of many debug options)
 
-`debug **ip icmp**` (Note: ensure debug is defined and always shut off debugging when complete.)
+`debug ip icmp`  (Note: ensure debug is defined and always shut off debugging when complete.)
 
 Turn off debug
 
-`no debug **ip icmp**`
+`no debug ip icmp`
 
 Alternatively
 
-`undebug **ip icmp**` 
+`undebug ip icmp` 
 
 If using more than one debug or which tool you're using
 
