@@ -383,10 +383,16 @@ Have the prefix fe80::/10 (fe80:: to febf::)
 
 Similar to default-gateway in ipv4. 
 
+R1(config)# ipv6 unicast-routing
+
 R1(config)# interface gigabitethernet 0/0/0
+
 R1(config-if)# ipv6 address fe80::*1:1* link-local
+
 R1(config-if)# ipv6 address *2001:db8:acad:10::1/64*
+
 R1(config-if)# no shutdown
+
 R1(config-if)# exit
 
 ### Verify Interface Configuration
